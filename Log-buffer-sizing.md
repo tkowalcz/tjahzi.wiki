@@ -29,3 +29,13 @@ This code makes sure that putting log entry onto the buffer has low overhead. Fo
 Tjahzi can be configured to create `Log buffer` with sizes from 1KB to 1GB and will automatically add few bytes required by `ManyToOneRingBuffer` at the end.
 
 **If configured size is not a power of two it will log a warning and will use nearest power of two greater than provided value.**
+
+When configuring log4j2 appender it cen be set:
+
+```xml
+    <appenders>
+        <Loki name="Loki" bufferSizeMegabytes="64">
+...
+        </Loki>
+    </appenders>
+```
