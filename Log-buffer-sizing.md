@@ -39,3 +39,5 @@ When configuring log4j2 appender it cen be set like this:
         </Loki>
     </appenders>
 ```
+
+with default value of 32MB.
