@@ -26,7 +26,7 @@ Tjahzi uses [ManyToOneRingBuffer](https://github.com/real-logic/agrona/blob/mast
 
 This code makes sure that putting log entry onto the buffer has low overhead. For this reason it avoids using integer division for calculating record offset and uses simple and fast binary math. The downside is that its size must be a power of two (plus some additional bytes at the end used for bookkeeping, see `TRAILER_LENGTH` in [RingBufferDescriptor](https://github.com/real-logic/agrona/blob/master/agrona/src/main/java/org/agrona/concurrent/ringbuffer/RingBufferDescriptor.java)).
 
-Tjahzi can be configured to create `Log buffer` with sizes from 64KB to 1GB and will automatically add few bytes required by `ManyToOneRingBuffer` at the end.
+Tjahzi can be configured to create `Log buffer` with sizes from 1MB to 1GB and will automatically add few bytes required by `ManyToOneRingBuffer` at the end.
 
 **If configured size is not a power of two it will log a warning and will use nearest power of two greater than provided value.**
 
