@@ -30,7 +30,7 @@ Tjahzi can be configured to create `Log buffer` with sizes from 1KB to 1GB and w
 
 **If configured size is not a power of two it will log a warning and will use nearest power of two greater than provided value.**
 
-When configuring log4j2 appender it cen be set:
+When configuring log4j2 appender it cen be set like this:
 
 ```xml
     <appenders>
