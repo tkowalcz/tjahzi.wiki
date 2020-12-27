@@ -1,0 +1,1 @@
+https://prometheus.io/docs/concepts/data_model/#metric-names-and-labels
