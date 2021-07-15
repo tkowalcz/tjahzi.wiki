@@ -1,7 +1,11 @@
-This page contains example of configuring Log4j2 (including Tjahzi) programmatically using `ConfigurationBuilder`. This mode of configuration if described in [log4j docs](http://logging.apache.org/log4j/2.x/manual/customconfig.html).
+This page contains example of configuring Log4j2 (including Tjahzi) in a dynamic way. E.g. you might want to enable some part of configuration based on environment property.
 
-Below follows excerpt from this [test](https://github.com/tkowalcz/tjahzi/blob/master/log4j2-appender/src/test/java/pl/tkowalcz/tjahzi/log4j2/ProgrammaticConfigurationTest.java).
- 
+## Using ConfigurationBuilder
+This mode of configuration if described in [log4j docs](http://logging.apache.org/log4j/2.x/manual/customconfig.html). Below follows excerpt from this [test](https://github.com/tkowalcz/tjahzi/blob/master/log4j2-appender/src/test/java/pl/tkowalcz/tjahzi/log4j2/ProgrammaticConfigurationTest.java).
+
+<details>
+  <summary>Click to expand</summary>
+
 ```java
 ConfigurationBuilder<BuiltConfiguration> builder = ConfigurationBuilderFactory.newConfigurationBuilder();
 
@@ -41,5 +45,21 @@ AppenderComponentBuilder lokiAppenderBuilder = builder.newAppender("Loki", "Loki
 builder.add(lokiAppenderBuilder);
 Configurator.reconfigure(builder.build());
 ```
+</details>
 
 You can also verify resulting configuration using `builder.writeXmlConfiguration(...);`
+
+## Using RoutingAppender
+
+The [RoutingAppender](https://logging.apache.org/log4j/2.x/manual/appenders.html#RoutingAppender) evaluates LogEvents and then routes them to a subordinate Appender.
+
+Example (courtesy of https://github.com/tkowalcz/tjahzi/issues/64#issuecomment-880207646):
+
+```xml
+<Routing name="ROUTER">
+    <Routes pattern="$${env:LOG_TO:-CONSOLE}">
+        <Route ref="LOKI" key="LOKI" />
+        <Route ref="CONSOLE" key="CONSOLE" />
+    </Routes>
+</Routing>
+```
